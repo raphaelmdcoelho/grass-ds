@@ -1,7 +1,7 @@
 name: Release
 
 # Every merge to main: semantic-release derives the version from the Conventional Commits since the
-# last tag, builds, publishes @grass-ds/tokens, @grass-ds/css and @grass-ds/angular to npm and
+# last tag, builds, publishes @grass-ds/tokens, @grass-ds/css, @grass-ds/angular and @grass-ds/react to npm and
 # creates the GitHub release.
 on:
   push:
@@ -62,7 +62,7 @@ jobs:
             echo "No release in this run."
             exit 0
           fi
-          for name in tokens css angular; do
+          for name in tokens css angular react; do
             publisher=
             for _ in 1 2 3 4 5 6; do
               publisher=$(npm view "@grass-ds/$name@$version" _npmUser.email 2>/dev/null || true)

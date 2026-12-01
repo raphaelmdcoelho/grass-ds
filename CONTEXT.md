@@ -55,7 +55,7 @@ A fieldset with a legend that names several related fields (a set of checkboxes)
 _Avoid_: Checkbox group, fieldset wrapper, section
 
 **Composite**:
-A component with no native element behind it (Card, Dialog). It is a custom element in an implementation (`<gr-card>`), with its parts as child classes in the Reference and as attribute directives in Angular. The opposite of a native-backed component, which is an attribute on the native element.
+A component with no native element behind it (Card, Dialog). It is a custom element in an implementation (`<gr-card>`), with its parts as child classes in the Reference, as attribute directives in Angular and as compound components in React (`Card.Header`). The opposite of a native-backed component, which is an attribute on the native element.
 _Avoid_: Container component, widget
 
 **Card**:
@@ -82,12 +82,16 @@ _Avoid_: Interface, surface, contract (the Markup contract is only one part)
 The exact elements, classes and attributes a component must render for the style layer to style it; every implementation renders the same markup contract.
 _Avoid_: Template, API, structure
 
+**Native-backed component**:
+A component whose root is a native element (Button, TextField, Checkbox). An implementation renders that native element with the Markup contract (an attribute directive in Angular, a component in React), so native semantics, keyboard behaviour and form participation are kept. The opposite of a Composite.
+_Avoid_: Wrapper component, custom control
+
 **Reference**:
 The framework-free rendering of a component using only the style layer; the canonical example of its markup contract that every implementation is checked against.
 _Avoid_: Spec, demo, HTML version
 
 **Implementation**:
-A framework-specific package (Angular today; others possible later) that renders components using the style layer's markup contract and adds behaviour. Owns behaviour, never appearance.
+A framework-specific package (Angular and React) that renders components using the style layer's markup contract and adds behaviour. Owns behaviour, never appearance.
 _Avoid_: Wrapper, binding, port
 
 **Catalog**:

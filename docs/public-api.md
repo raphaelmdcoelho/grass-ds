@@ -1,6 +1,6 @@
 # Public API of 1.0
 
-This is what the `1.0.0` release of `@grass-ds/tokens`, `@grass-ds/css` and `@grass-ds/angular` promises. Anything listed here follows the semver rules in [Versioning and support](../README.md#versioning-and-support): removing or renaming it, or changing what it means, is a breaking change and waits for the next major. Anything **not** listed is internal and may change in any release.
+This is what the `1.0.0` release of `@grass-ds/tokens`, `@grass-ds/css`, `@grass-ds/angular` and `@grass-ds/react` promises. Anything listed here follows the semver rules in [Versioning and support](../README.md#versioning-and-support): removing or renaming it, or changing what it means, is a breaking change and waits for the next major. Anything **not** listed is internal and may change in any release.
 
 The vocabulary is in [CONTEXT.md](../CONTEXT.md). The list was audited against the built packages (`dist/tokens.css`, `dist/grass.css`, the `.d.ts` files and `package.json` `exports`) for 1.0; the questions raised before the freeze and their decisions are under [Decisions](#decisions-on-the-open-questions).
 
@@ -119,7 +119,7 @@ Bare elements are styled by the `grass.reset` and `grass.base` layers: `html`, `
 
 ### Components: the markup contract
 
-Each row is part of the contract: the element, class, attribute and state hooks that the style layer styles and that every implementation renders. Both the Reference and `@grass-ds/angular` produce exactly this markup; the `Parity` check enforces it.
+Each row is part of the contract: the element, class, attribute and state hooks that the style layer styles and that every implementation renders. The Reference, `@grass-ds/angular` and `@grass-ds/react` produce exactly this markup; the `Parity` check enforces it.
 
 | Component  | Root                                      | Parts (classes)                                                                                                                                         | Attributes and states                                                                                                                                                          |
 | ---------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -182,6 +182,34 @@ Also frozen with the markup contract: the accessibility behaviour each README do
 - `grInvalid` is the only invalid input; `aria-invalid` is `"true"` when it is set or when the bound `NgControl` is invalid **and** touched (reactive, template-driven and Signal Forms). The directive owns `aria-invalid`.
 - `<gr-dialog>` renders exactly the Reference markup (`display: contents` host, `<dialog class="gr-dialog">`), adds no focus handling, and emits the return value on every close.
 - `<gr-card>` renders no wrapper and no role.
+
+## `@grass-ds/react`
+
+### Package surface
+
+| Part      | Public                                                                                                                  |
+| --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `exports` | `.`, `./button`, `./card`, `./dialog`, `./checkbox`, `./text-field`, `./package.json`. Nothing else is importable.      |
+| Peers     | `react` and `react-dom` `^19.0.0`; `@grass-ds/css` `^X.Y.Z` of the same release (published from `workspace:^`).         |
+| Build     | `tsc`, ESM plus `.d.ts`; `sideEffects: false`. Function components, no styles of their own, no dependency beyond React. |
+
+| Symbol (entry point)         | Renders                             | Props                                                                                                                                                                                                                              |
+| ---------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button` (`./button`)        | `button.gr-button` or `a`           | `variant: 'primary' \| 'secondary' \| 'danger'` (default `primary`), `disabled: boolean`, `as: 'button' \| 'a'`; every native prop and `ref`                                                                                       |
+| `TextField` (`./text-field`) | `input` or `textarea.gr-text-field` | `invalid: boolean`, `as: 'input' \| 'textarea'`; every native prop and `ref`                                                                                                                                                       |
+| `Checkbox` (`./checkbox`)    | `input[type=checkbox].gr-checkbox`  | `indeterminate: boolean`, `onIndeterminateChange(indeterminate)`, `invalid: boolean`; every native prop and `ref`                                                                                                                  |
+| `Card` (`./card`)            | `gr-card.gr-card`                   | `variant: 'outlined' \| 'elevated'` (default `outlined`); parts `Card.Header`, `Card.Title` (`h3`), `Card.Actions`, `Card.Media`, `Card.Body`, `Card.Footer`, each with `as`                                                       |
+| `Dialog` (`./dialog`)        | `gr-dialog > dialog.gr-dialog`      | `open: boolean`, `onClose(returnValue)`, `size: 'sm' \| 'md' \| 'lg'`, `label: string`, `closeOnBackdrop: boolean`; parts `Dialog.Header`, `Dialog.Title` (`h2`), `Dialog.Actions`, `Dialog.Body`, `Dialog.Footer`, each with `as` |
+
+Types `GrButtonVariant`, `GrCardVariant`, `GrDialogSize`, `ButtonProps`, `TextFieldProps`, `CheckboxProps`, `CardProps` and `DialogProps` are exported with their components. The root entry re-exports all of the above.
+
+### Behaviour that is part of the contract
+
+- `Button` defaults to `type="button"` and `data-variant="primary"`; a disabled `as="a"` keeps its `href`, gets `aria-disabled="true"` and cancels every click before consumer handlers run.
+- `invalid` is the only invalid prop and owns `aria-invalid="true"`; a static `aria-invalid` you write is kept otherwise. There is no form-library coupling: controlled and uncontrolled use and `ref` work as on the native element.
+- `autoFocus` on `Button`, `TextField` and `Checkbox` also writes the native `autofocus` attribute, so it works inside a `Dialog`.
+- `Dialog` renders exactly the Reference markup (a `display: contents` `<gr-dialog>` around `<dialog class="gr-dialog">`), is controlled by `open`, calls `onClose` on every close (Escape, a `form method="dialog"` submit, the backdrop), and names itself by `Dialog.Title` or `label`.
+- `Card` renders no role and no wrapper.
 
 ## Naming conventions and what is not promised
 

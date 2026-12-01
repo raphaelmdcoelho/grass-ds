@@ -51,6 +51,7 @@ or point `CHROMIUM_PATH` at an existing binary (for example `CHROMIUM_PATH=/usr/
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `CHROMIUM_PATH`      | Chromium executable to launch instead of Playwright's.                                                                                    |
 | `PARITY_ONLY`        | Only stories whose id contains this text (`PARITY_ONLY=checkbox`).                                                                        |
+| `PARITY_IMPL`        | The implementation compared with the Reference: `angular` (default) or `react`. `pnpm parity` runs both, one after the other.             |
 | `PARITY_OUT`         | Directory that receives the Reference, Angular and red-overlay diff PNGs of every mismatch.                                               |
 | `PARITY_CONCURRENCY` | Number of workers (and browsers). Default `min(4, CPUs)`.                                                                                 |
 | `PARITY_STATE_MODES` | Comma-separated modes the interaction states run in. Default `light,dark-forced`; use `light,dark,light-forced,dark-forced` for all four. |

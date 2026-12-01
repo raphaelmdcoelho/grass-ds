@@ -27,6 +27,9 @@ import { chromium } from 'playwright-core';
 import { PNG } from 'pngjs';
 import { NARROW, STATES } from './states.mjs';
 
+/** The implementation compared with the Reference: `angular` (the default) or `react`; its Storybook is at /<impl>. */
+const IMPL = process.env.PARITY_IMPL ?? 'angular';
+const IMPL_NAME = IMPL[0].toUpperCase() + IMPL.slice(1);
 const ONLY = process.env.PARITY_ONLY; // substring filter on the story id
 const OUT = process.env.PARITY_OUT; // directory that receives the screenshots of every mismatch
 const CONCURRENCY = Number(process.env.PARITY_CONCURRENCY) || Math.min(4, availableParallelism());
@@ -430,21 +433,21 @@ const ids = (entries) =>
     .filter((e) => e.type === 'story' && e.title.startsWith('Components/'))
     .map((e) => e.id)
     .sort();
-const [reference, angular] = [ids(await index('')), ids(await index('/angular'))];
+const [reference, impl] = [ids(await index('')), ids(await index(`/${IMPL}`))];
 
 // Coverage guard: a story on one side only, a story with no declared states, a stale declaration.
 const failures = [
-  ...reference.filter((id) => !angular.includes(id)).map((id) => `${id}: no Angular story`),
-  ...angular.filter((id) => !reference.includes(id)).map((id) => `${id}: no Reference story`),
+  ...reference.filter((id) => !impl.includes(id)).map((id) => `${id}: no ${IMPL_NAME} story`),
+  ...impl.filter((id) => !reference.includes(id)).map((id) => `${id}: no Reference story`),
   ...reference
     .filter((id) => !(id in STATES))
     .map((id) => `${id}: no entry in states.mjs (use [] to compare the first paint only)`),
   ...Object.keys(STATES)
-    .filter((id) => !reference.includes(id) && !angular.includes(id))
+    .filter((id) => !reference.includes(id) && !impl.includes(id))
     .map((id) => `${id}: in states.mjs but no such story`),
 ];
 
-const selected = reference.filter((id) => angular.includes(id) && (!ONLY || id.includes(ONLY)));
+const selected = reference.filter((id) => impl.includes(id) && (!ONLY || id.includes(ONLY)));
 const MODES = [
   { theme: 'light', forced: false },
   { theme: 'dark', forced: false },
@@ -464,7 +467,7 @@ const jobs = [
   })),
 ];
 const results = jobs.map(() => null);
-const SIDES = { reference: '', angular: '/angular' };
+const SIDES = { reference: '', [IMPL]: `/${IMPL}` };
 
 const firstLine = (error) => String(error?.message ?? error).split('\n')[0];
 
@@ -567,11 +570,11 @@ async function run(browser, job) {
   const outcome = [];
   states.forEach((state, i) => {
     const label = state?.name ?? 'first paint';
-    const [a, b] = [shots.reference[i], shots.angular[i]];
-    const slow = Object.entries({ reference: a, angular: b })
+    const [a, b] = [shots.reference[i], shots[IMPL][i]];
+    const slow = Object.entries({ reference: a, [IMPL]: b })
       .filter(([, shot]) => shot.shots > 2)
       .map(([side, shot]) => ({ side, shots: shot.shots }));
-    const errors = Object.entries({ reference: a, angular: b })
+    const errors = Object.entries({ reference: a, [IMPL]: b })
       .filter(([, shot]) => shot.error)
       .map(([side, shot]) => `${side}: ${shot.error}`);
     if (errors.length) return outcome.push({ label, slow, problem: errors.join('; ') });
@@ -590,7 +593,7 @@ async function run(browser, job) {
     else if (a.tree !== b.tree)
       outcome.push({
         ...entry,
-        problem: `accessibility tree differs (- Reference, + Angular):\n${textDiff(a.tree, b.tree)}`,
+        problem: `accessibility tree differs (- Reference, + ${IMPL_NAME}):\n${textDiff(a.tree, b.tree)}`,
       });
     else outcome.push(entry);
   });
@@ -634,7 +637,7 @@ jobs.forEach((job, i) => {
         mkdir(OUT, { recursive: true }).then(() =>
           Promise.all([
             writeFile(join(OUT, `${slug(name)}-reference.png`), o.a.png),
-            writeFile(join(OUT, `${slug(name)}-angular.png`), o.b.png),
+            writeFile(join(OUT, `${slug(name)}-${IMPL}.png`), o.b.png),
             o.diff && writeFile(join(OUT, `${slug(name)}-diff.png`), o.diff),
           ]),
         ),
@@ -678,4 +681,4 @@ if (failures.length) {
   console.error(`DRIFT in ${failures.length}:\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log('Reference and Angular are identical in pixels and in the accessibility tree.');
+console.log(`Reference and ${IMPL_NAME} are identical in pixels and in the accessibility tree.`);

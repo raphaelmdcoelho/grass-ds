@@ -10,4 +10,7 @@ await rm(site, { recursive: true, force: true });
 await mkdir(site, { recursive: true });
 await cp(here('reference/storybook-static/'), site, { recursive: true });
 await cp(here('angular/storybook-static/'), `${site}angular/`, { recursive: true });
-console.log('Composed the Catalog into catalog/site (Reference at /, Angular at /angular/)');
+await cp(here('react/storybook-static/'), `${site}react/`, { recursive: true });
+console.log(
+  'Composed the Catalog into catalog/site (Reference at /, Angular at /angular/, React at /react/)',
+);
