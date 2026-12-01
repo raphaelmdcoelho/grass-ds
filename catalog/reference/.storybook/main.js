@@ -12,5 +12,9 @@ export default {
       title: 'Angular',
       url: configType === 'DEVELOPMENT' ? 'http://localhost:6007' : './angular',
     },
+    react: {
+      title: 'React',
+      url: configType === 'DEVELOPMENT' ? 'http://localhost:6008' : './react',
+    },
   }),
 };

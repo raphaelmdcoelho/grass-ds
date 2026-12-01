@@ -2,15 +2,16 @@
 
 A grass-inspired design system: one set of design tokens, a framework-agnostic CSS style layer built on them, and an Angular implementation. **Status: 1.0, stable.** The public API is frozen under semver (see [Versioning and support](#versioning-and-support) and [docs/public-api.md](docs/public-api.md)).
 
-Browse every component, theme and state in the **[Catalog](https://raphaelmdcoelho.github.io/grass-ds/)** (Reference at the root, Angular under `/angular/`). The vocabulary is in [CONTEXT.md](CONTEXT.md) and the plan in [docs/design-plan.md](docs/design-plan.md).
+Browse every component, theme and state in the **[Catalog](https://raphaelmdcoelho.github.io/grass-ds/)** (Reference at the root, Angular under `/angular/`, React under `/react/`). The vocabulary is in [CONTEXT.md](CONTEXT.md) and the plan in [docs/design-plan.md](docs/design-plan.md).
 
 | Package                                 | What it is                                                                              | npm                                                    |
 | --------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | [`@grass-ds/tokens`](packages/tokens)   | DTCG token source, compiled to `--gr-*` CSS custom properties (light/dark)              | [npm](https://www.npmjs.com/package/@grass-ds/tokens)  |
 | [`@grass-ds/css`](packages/css)         | Foundations and component CSS (`.gr-*`), optional self-hosted Figtree                   | [npm](https://www.npmjs.com/package/@grass-ds/css)     |
 | [`@grass-ds/angular`](packages/angular) | Angular components: `grButton`, `grTextField`, `grCheckbox`, `<gr-card>`, `<gr-dialog>` | [npm](https://www.npmjs.com/package/@grass-ds/angular) |
+| [`@grass-ds/react`](packages/react)     | React 19 components: `Button`, `TextField`, `Checkbox`, `Card`, `Dialog`                | [npm](https://www.npmjs.com/package/@grass-ds/react)   |
 
-Components in 1.0: Button, TextField, Checkbox, Card, Dialog. All three packages share one version number: install and upgrade them together.
+Components in 1.0: Button, TextField, Checkbox, Card, Dialog. All four packages share one version number: install and upgrade them together.
 
 ## Quick start: CSS only
 
@@ -91,7 +92,7 @@ Light and dark. The OS preference applies by default; force one with `data-theme
 
 ## Versioning and support
 
-The three packages are released together under one [semver](https://semver.org/) version, from the Conventional Commits on `main`. What the version number promises is the **public API**, listed per package in [docs/public-api.md](docs/public-api.md). Anything not listed there is internal.
+The four packages are released together under one [semver](https://semver.org/) version, from the Conventional Commits on `main`. What the version number promises is the **public API**, listed per package in [docs/public-api.md](docs/public-api.md). Anything not listed there is internal.
 
 ### What each kind of release may contain
 
@@ -112,7 +113,8 @@ The three packages are released together under one [semver](https://semver.org/)
 - **Angular** (`@grass-ds/angular`): public are the exports of the three entry points (`.`, `./text-field`, `./checkbox`), their selectors, inputs, outputs, models and methods. Members marked `private`/`protected` in the typings and the generated `ɵ` fields are not.
 - **Visual changes** are not breaking as long as they keep the markup contract and the contrast guarantee: a green that shifts a few points, a radius from 8px to 10px. A _redesign_ (a different palette, a different component shape) is a major. A fix that changes the output because the old output was wrong (focus not visible, a missing label, a failed contrast pair) is a patch or a minor, never held for a major.
 - **Deprecation**: a feature is deprecated in a minor release (`@deprecated` in the typings, a note in the README and the release notes, and a comment in the CSS) and removed no earlier than the next major. It keeps working until then.
-- **Shared version**: every release bumps all three packages to the same number, even one with no change of its own. The peer dependencies between them are caret ranges (`@grass-ds/css` 1.2.0 requires `@grass-ds/tokens ^1.2.0`, `@grass-ds/angular` 1.2.0 requires `@grass-ds/css ^1.2.0`), so a package may be one release behind a sibling (updating `@grass-ds/tokens` alone is fine), but never ahead of the packages it depends on. Update all three together (tokens first if you do it one by one).
+- **React** (`@grass-ds/react`): public are the exports of the six entry points (`.`, `./button`, `./card`, `./dialog`, `./checkbox`, `./text-field`), their props and compound parts, as listed in `docs/public-api.md`. React 19 is supported (`^19.0.0`); a new major is added in a minor release.
+- **Shared version**: every release bumps all four packages to the same number, even one with no change of its own. The peer dependencies between them are caret ranges (`@grass-ds/css` 1.2.0 requires `@grass-ds/tokens ^1.2.0`, `@grass-ds/angular` 1.2.0 requires `@grass-ds/css ^1.2.0`), so a package may be one release behind a sibling (updating `@grass-ds/tokens` alone is fine), but never ahead of the packages it depends on. Update all three together (tokens first if you do it one by one).
 
 ### Supported Angular versions
 
@@ -164,7 +166,7 @@ pnpm build:catalog
 pnpm parity           # drift check: Reference vs Angular, needs build:catalog and a Chromium
 ```
 
-Commits follow Conventional Commits with scopes `tokens|css|angular|catalog|repo|deps|release`.
+Commits follow Conventional Commits with scopes `tokens|css|angular|react|catalog|repo|deps|release`.
 
 ## Status line
 
@@ -180,7 +182,7 @@ The committed Claude Code status line (`.claude/statusline.sh`) needs `jq` on th
 
 ## Releasing
 
-Releases are automatic with semantic-release (see [ADR 0003](docs/adr/0003-publish-packages-to-npm.md)). Every push to `main` runs [`release.yml`](.github/workflows/release.yml): it derives the next version from the Conventional Commits since the last tag (merge commits such as "Merge pull request #1" are not conventional and are ignored), builds, sets that version on every package, publishes `@grass-ds/tokens`, `@grass-ds/css` and `@grass-ds/angular` to npm through trusted publishing, tags `vX.Y.Z` and creates the GitHub release. The private catalogs are never published. `@grass-ds/angular` is built by ng-packagr, so it publishes its `dist/` folder (`publishConfig.directory`); the version is therefore set on every package before the build, so that the generated `dist/package.json` carries it. The first publish of a new package name cannot use trusted publishing (a trusted publisher is configured on an existing package), so it needs the token fallback described below or a manual first publish. The history starts at `v0.0.0` on the first commit of `main` (semantic-release never creates that tag), and the project was versioned 0.x until the 1.0.0 release, which was triggered by a commit with a `BREAKING CHANGE:` footer even though no code broke: semantic-release's default preset only recognises that footer, not the `!` shorthand, so a major version needs one. A future major is triggered the same way, and the footer should say what actually breaks.
+Releases are automatic with semantic-release (see [ADR 0003](docs/adr/0003-publish-packages-to-npm.md)). Every push to `main` runs [`release.yml`](.github/workflows/release.yml): it derives the next version from the Conventional Commits since the last tag (merge commits such as "Merge pull request #1" are not conventional and are ignored), builds, sets that version on every package, publishes `@grass-ds/tokens`, `@grass-ds/css` and `@grass-ds/angular` and `@grass-ds/react` to npm through trusted publishing, tags `vX.Y.Z` and creates the GitHub release. The private catalogs are never published. `@grass-ds/angular` is built by ng-packagr, so it publishes its `dist/` folder (`publishConfig.directory`); the version is therefore set on every package before the build, so that the generated `dist/package.json` carries it. The first publish of a new package name cannot use trusted publishing (a trusted publisher is configured on an existing package), so it needs the token fallback described below or a manual first publish. The history starts at `v0.0.0` on the first commit of `main` (semantic-release never creates that tag), and the project was versioned 0.x until the 1.0.0 release, which was triggered by a commit with a `BREAKING CHANGE:` footer even though no code broke: semantic-release's default preset only recognises that footer, not the `!` shorthand, so a major version needs one. A future major is triggered the same way, and the footer should say what actually breaks.
 
 The Catalog is one site: the Reference Storybook at the root and the Angular Storybook at `/angular/`, assembled by `catalog/compose.mjs` into `catalog/site`. It is deployed to GitHub Pages by [`pages.yml`](.github/workflows/pages.yml) on every push to `main` (it documents `main`, so it does not wait for an npm release). The repository's Pages source must be set to "GitHub Actions". The site lives under `/grass-ds/`; Both Storybooks build with relative asset paths and the Reference lists the Angular one by a relative URL, so no base setting is needed.
 
@@ -200,7 +202,7 @@ How the pieces fit:
 Do the first four steps shortly before merging the first `fix`/`feat` that produces a release (within 2 days of it), and the last three after that release succeeded.
 
 1. GitHub, Settings, Environments, New environment `npm`: deployment branches "Selected branches", add `main`. No required reviewers, no secrets.
-2. npmjs.com, for **each** of `@grass-ds/tokens`, `@grass-ds/css`, `@grass-ds/angular`: package, Settings, Trusted publisher, GitHub Actions. Organization or user `raphaelmdcoelho`, repository `grass-ds`, workflow filename `release.yml` (the filename only, with the extension), environment name `npm`. npm does not validate the values when you save, mistakes only show at publish time. Existing entries cannot be edited, only deleted and recreated.
+2. npmjs.com, for **each** of `@grass-ds/tokens`, `@grass-ds/css`, `@grass-ds/angular`, `@grass-ds/react`: package, Settings, Trusted publisher, GitHub Actions. Organization or user `raphaelmdcoelho`, repository `grass-ds`, workflow filename `release.yml` (the filename only, with the extension), environment name `npm`. npm does not validate the values when you save, mistakes only show at publish time. Existing entries cannot be edited, only deleted and recreated.
 3. Keep the `NPM_TOKEN` secret until the first OIDC release is confirmed (it is the fallback, and the 2-day window means a failed attempt needs a quick retry).
 4. Merge the release-producing PR, then check the run (below).
 5. After the check passed: on npmjs.com, each package, Settings, Publishing access: "Require two-factor authentication and disallow tokens", save. (npm needs 2FA on the owner account for this.)
@@ -211,7 +213,7 @@ Do the first four steps shortly before merging the first `fix`/`feat` that produ
 
 After the release job runs on `main`:
 
-1. The log of the **Release** step shows `pnpm -r publish` publishing the three packages with no "falling back"/OIDC warning, and the **Check how the release was authenticated** step prints `published by: GitHub Actions <npm-oidc-no-reply@github.com>` for all three with no warning annotation.
+1. The log of the **Release** step shows `pnpm -r publish` publishing the four packages with no "falling back"/OIDC warning, and the **Check how the release was authenticated** step prints `published by: GitHub Actions <npm-oidc-no-reply@github.com>` for all three with no warning annotation.
 2. `npm view @grass-ds/css@X.Y.Z _npmUser dist.attestations` shows that publisher and an attestation, and each package's npm page shows the provenance and "Published via a trusted publisher" badge.
 3. If a package was published with the token instead (warning annotation), fix its trusted publisher entry (step 2 above, it must be recreated if wrong) and let the next release prove it; do not delete the token yet.
 

@@ -1,0 +1,233 @@
+import { act, createRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Button, Card, Checkbox, Dialog, TextField } from './index.js';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const host = document.createElement('div');
+document.body.append(host);
+let root = createRoot(host);
+async function render(node: React.ReactNode) {
+  await act(async () => root.render(node));
+  return host;
+}
+afterEach(async () => {
+  await act(async () => root.unmount());
+  root = createRoot(host);
+});
+
+describe('Button', () => {
+  it('renders the .gr-button contract and defaults to a primary type=button', async () => {
+    await render(<Button className="extra">Save</Button>);
+    const el = host.querySelector('button')!;
+    expect(el.className).toBe('gr-button extra');
+    expect(el.dataset['variant']).toBe('primary');
+    expect(el.type).toBe('button');
+    expect(el.textContent).toBe('Save');
+  });
+
+  it('keeps an authored type and maps variant and native disabled', async () => {
+    await render(
+      <Button type="submit" variant="danger" disabled>
+        Go
+      </Button>,
+    );
+    const el = host.querySelector('button')!;
+    expect(el.type).toBe('submit');
+    expect(el.dataset['variant']).toBe('danger');
+    expect(el.disabled).toBe(true);
+  });
+
+  it('renders a link with as="a" and cancels clicks while disabled', async () => {
+    const onClick = vi.fn();
+    const ref = createRef<HTMLAnchorElement>();
+    await render(
+      <Button as="a" href="#x" disabled onClick={onClick} ref={ref}>
+        Docs
+      </Button>,
+    );
+    const el = ref.current!;
+    expect(el.localName).toBe('a');
+    expect(el.getAttribute('aria-disabled')).toBe('true');
+    expect(el.hasAttribute('disabled')).toBe(false);
+    expect(el.getAttribute('href')).toBe('#x');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    el.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('runs onClick when enabled and blocks an authored aria-disabled', async () => {
+    const onClick = vi.fn();
+    await render(
+      <>
+        <Button onClick={onClick}>On</Button>
+        <Button onClick={onClick} aria-disabled="true">
+          Aria
+        </Button>
+      </>,
+    );
+    const [on, aria] = host.querySelectorAll('button');
+    on!.click();
+    aria!.click();
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('TextField', () => {
+  it('renders .gr-text-field on input or textarea and maps invalid', async () => {
+    await render(
+      <>
+        <TextField id="a" />
+        <TextField id="b" invalid />
+        <TextField id="c" aria-invalid="true" />
+        <TextField id="d" as="textarea" />
+      </>,
+    );
+    const get = (id: string) => host.querySelector<HTMLElement>(`#${id}`)!;
+    expect(get('a').className).toBe('gr-text-field');
+    expect(get('a').hasAttribute('aria-invalid')).toBe(false);
+    expect(get('b').getAttribute('aria-invalid')).toBe('true');
+    expect(get('c').getAttribute('aria-invalid')).toBe('true');
+    expect(get('d').localName).toBe('textarea');
+  });
+});
+
+describe('Checkbox', () => {
+  it('renders .gr-checkbox and drives the indeterminate property', async () => {
+    const changes: boolean[] = [];
+    function Mixed() {
+      const [mixed, setMixed] = useState(true);
+      return (
+        <Checkbox
+          indeterminate={mixed}
+          onIndeterminateChange={(value) => {
+            changes.push(value);
+            setMixed(value);
+          }}
+        />
+      );
+    }
+    await render(<Mixed />);
+    const el = host.querySelector('input')!;
+    expect(el.type).toBe('checkbox');
+    expect(el.className).toBe('gr-checkbox');
+    expect(el.indeterminate).toBe(true);
+    await act(async () => el.click());
+    expect(el.indeterminate).toBe(false);
+    expect(changes).toEqual([false]);
+  });
+
+  it('maps invalid', async () => {
+    await render(<Checkbox invalid />);
+    expect(host.querySelector('input')!.getAttribute('aria-invalid')).toBe('true');
+  });
+});
+
+describe('Card', () => {
+  it('renders <gr-card class="gr-card"> with the variant and the parts', async () => {
+    await render(
+      <Card variant="elevated" role="article" aria-labelledby="t">
+        <Card.Header as="header">
+          <Card.Title id="t">Title</Card.Title>
+        </Card.Header>
+        <Card.Body>Body</Card.Body>
+        <Card.Footer as="footer">Foot</Card.Footer>
+      </Card>,
+    );
+    const card = host.querySelector('gr-card')!;
+    expect(card.getAttribute('class')).toBe('gr-card');
+    expect(card.getAttribute('data-variant')).toBe('elevated');
+    expect(card.getAttribute('role')).toBe('article');
+    expect(card.querySelector('header.gr-card__header h3.gr-card__title#t')).not.toBeNull();
+    expect(card.querySelector('div.gr-card__body')).not.toBeNull();
+    expect(card.querySelector('footer.gr-card__footer')).not.toBeNull();
+  });
+
+  it('defaults to outlined', async () => {
+    await render(<Card />);
+    expect(host.querySelector('gr-card')!.getAttribute('data-variant')).toBe('outlined');
+  });
+});
+
+describe('Dialog', () => {
+  // jsdom has no <dialog> behaviour: stand in for the three methods it lacks.
+  const proto = HTMLDialogElement.prototype as unknown as Record<string, unknown>;
+  proto['showModal'] = function (this: HTMLDialogElement) {
+    this.setAttribute('open', '');
+  };
+  proto['close'] = function (this: HTMLDialogElement, value?: string) {
+    if (value !== undefined) this.returnValue = value;
+    this.removeAttribute('open');
+    this.dispatchEvent(new Event('close'));
+  };
+
+  it('wraps a native dialog, names it by its title and follows open', async () => {
+    const closed: string[] = [];
+    function Page() {
+      const [open, setOpen] = useState(true);
+      return (
+        <Dialog
+          open={open}
+          size="sm"
+          closeOnBackdrop
+          onClose={(value) => {
+            closed.push(value);
+            setOpen(false);
+          }}
+        >
+          <Dialog.Header>
+            <Dialog.Title>Delete?</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>Sure</Dialog.Body>
+          <Dialog.Footer as="form" method="dialog">
+            <Button type="submit" value="delete">
+              Delete
+            </Button>
+          </Dialog.Footer>
+        </Dialog>
+      );
+    }
+    await render(<Page />);
+    const el = host.querySelector<HTMLDialogElement>('gr-dialog > dialog.gr-dialog')!;
+    expect(el.hasAttribute('open')).toBe(true);
+    expect(el.dataset['size']).toBe('sm');
+    expect(el.getAttribute('closedby')).toBe('any');
+    const title = el.querySelector('h2.gr-dialog__title')!;
+    expect(title.id).not.toBe('');
+    expect(el.getAttribute('aria-labelledby')).toBe(title.id);
+    await act(async () => el.close('delete'));
+    expect(closed).toEqual(['delete']);
+    expect(el.hasAttribute('open')).toBe(false);
+  });
+
+  it('uses label when there is no title', async () => {
+    await render(
+      <Dialog open={false} label="Quick look">
+        x
+      </Dialog>,
+    );
+    expect(host.querySelector('dialog')!.getAttribute('aria-label')).toBe('Quick look');
+  });
+});
+
+describe('autoFocus', () => {
+  it('writes the native autofocus attribute and keeps the consumer ref', async () => {
+    const ref = createRef<HTMLButtonElement>();
+    await render(
+      <>
+        <Button autoFocus ref={ref}>
+          A
+        </Button>
+        <TextField autoFocus id="t" />
+        <Checkbox autoFocus id="c" />
+        <Button id="plain">B</Button>
+      </>,
+    );
+    expect(ref.current?.hasAttribute('autofocus')).toBe(true);
+    expect(host.querySelector('#t')!.hasAttribute('autofocus')).toBe(true);
+    expect(host.querySelector('#c')!.hasAttribute('autofocus')).toBe(true);
+    expect(host.querySelector('#plain')!.hasAttribute('autofocus')).toBe(false);
+  });
+});

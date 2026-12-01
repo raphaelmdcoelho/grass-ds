@@ -6,7 +6,7 @@ Outcome of the planning (grilling) session on 2026-10-15. Vocabulary is defined 
 
 - Tokens are the single source of truth: W3C DTCG JSON, compiled by Style Dictionary ([ADR 0002](./adr/0002-w3c-dtcg-json-as-token-source.md)).
 - A framework-agnostic CSS style layer defines all appearance; framework implementations only render its markup contract and add behaviour ([ADR 0001](./adr/0001-shared-style-layer-with-per-framework-implementations.md)).
-- Angular is the only implementation in scope. Any other framework (e.g. React) is undecided.
+- Angular and React are the implementations in scope ([ADR 0007](./adr/0007-react-implementation.md)). Any other framework is undecided.
 - Interactive behaviour uses the web platform first: `<dialog>`, Popover API, CSS anchor positioning ([ADR 0005](./adr/0005-web-platform-first-for-behaviour.md)).
 
 ## Packages (npm scope `@grass-ds`)
@@ -98,7 +98,7 @@ All packages share one version number ([ADR 0003](./adr/0003-publish-packages-to
 
 ## Next (ideas only, nothing is committed)
 
-- A React implementation (undecided; the markup contract and the `Parity` check were designed so a second implementation can be checked against the Reference).
+- Implementations beyond Angular and React (the markup contract and the `Parity` check were designed so a second implementation can be checked against the Reference).
 - More components, as the need appears (non-modal dialog and drawers, Select, Tabs, Alert/Toast, clickable cards), each following the same path: tokens, style layer, Reference, Angular, interaction states.
 - Finish the move to npm trusted publishing before January 2027: the workflow is ready, the owner configures the trusted publishers, confirms the first OIDC release, then disallows tokens and deletes `NPM_TOKEN` ([README](../README.md#trusted-publishing-npm-oidc)).
 - A guard test that fails when a public token, class or exported symbol disappears (a snapshot of `docs/public-api.md`).

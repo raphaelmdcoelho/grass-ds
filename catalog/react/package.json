@@ -1,0 +1,26 @@
+{
+  "name": "@grass-ds/catalog-react",
+  "private": true,
+  "version": "0.0.0-development",
+  "description": "React Storybook: the @grass-ds/react components, mirroring the Reference stories.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6008",
+    "build-storybook": "storybook build"
+  },
+  "devDependencies": {
+    "@grass-ds/css": "workspace:*",
+    "@grass-ds/react": "workspace:*",
+    "@grass-ds/tokens": "workspace:*",
+    "@storybook/addon-a11y": "^10.6.2",
+    "@storybook/react-vite": "^10.6.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^10.6.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4"
+  }
+}
