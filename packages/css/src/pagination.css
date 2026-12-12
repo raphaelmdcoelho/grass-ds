@@ -1,8 +1,8 @@
 /*
  * Pagination. Markup contract: .gr-pagination goes on a <nav>, which the consumer must name. The pages
  * are an unordered list of links; mark the current page aria-current="page". Previous and Next are
- * ordinary items; when there is nowhere to go, give the link aria-disabled="true" (it stays focusable)
- * and no href. A skipped range is a .gr-pagination__ellipsis span, which is not announced.
+ * ordinary items; when there is nowhere to go, give the link aria-disabled="true" and
+ * no href (so it is not focusable). A skipped range is a .gr-pagination__ellipsis span, which is not announced.
  *
  *   <nav class="gr-pagination" aria-label="Pagination">
  *     <ul class="gr-pagination__list">
