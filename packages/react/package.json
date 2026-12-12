@@ -39,6 +39,10 @@
       "types": "./dist/checkbox/index.d.ts",
       "default": "./dist/checkbox/index.js"
     },
+    "./pagination": {
+      "types": "./dist/pagination/index.d.ts",
+      "default": "./dist/pagination/index.js"
+    },
     "./text-field": {
       "types": "./dist/text-field/index.d.ts",
       "default": "./dist/text-field/index.js"

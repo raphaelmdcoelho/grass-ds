@@ -252,3 +252,11 @@ test('Breadcrumb has its parts, a separator hidden from assistive tech and a cur
   assert.match(breadcrumb, /content: '\/' \/ ''/);
   assert.match(breadcrumb, /\[aria-current=['"]page['"]\]/);
 });
+
+test('Pagination has its parts, a current-page style and a disabled state that stays focusable', () => {
+  const pagination = css.slice(css.indexOf('Pagination. Markup contract'));
+  for (const part of ['list', 'item', 'link', 'ellipsis'])
+    assert.match(pagination, new RegExp(`gr-pagination__${part}\\b`));
+  assert.match(pagination, /\[aria-current=['"]page['"]\]/);
+  assert.match(pagination, /\[aria-disabled=['"]true['"]\]/);
+});

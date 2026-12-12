@@ -1,7 +1,7 @@
 import { act, createRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Breadcrumb, Button, Card, Checkbox, Dialog, TextField } from './index.js';
+import { Breadcrumb, Button, Card, Checkbox, Dialog, Pagination, TextField } from './index.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -147,6 +147,34 @@ describe('Breadcrumb', () => {
     expect(nav.querySelectorAll('ol.gr-breadcrumb__list > li.gr-breadcrumb__item')).toHaveLength(2);
     expect(nav.querySelector('a.gr-breadcrumb__link[href="/"]')).not.toBeNull();
     expect(nav.querySelector('span.gr-breadcrumb__link[aria-current="page"]')).not.toBeNull();
+  });
+});
+
+describe('Pagination', () => {
+  it('renders the nav, list, items, links and ellipsis of the markup contract', async () => {
+    await render(
+      <Pagination aria-label="Pagination" className="extra">
+        <Pagination.List>
+          <Pagination.Item>
+            <Pagination.Link href="?page=1" aria-current="page">
+              1
+            </Pagination.Link>
+          </Pagination.Item>
+          <Pagination.Item>
+            <Pagination.Ellipsis aria-hidden="true">…</Pagination.Ellipsis>
+          </Pagination.Item>
+          <Pagination.Item>
+            <Pagination.Link aria-disabled="true">Next</Pagination.Link>
+          </Pagination.Item>
+        </Pagination.List>
+      </Pagination>,
+    );
+    const nav = host.querySelector('nav')!;
+    expect(nav.getAttribute('class')).toBe('gr-pagination extra');
+    expect(nav.querySelectorAll('ul.gr-pagination__list > li.gr-pagination__item')).toHaveLength(3);
+    expect(nav.querySelector('a.gr-pagination__link[aria-current="page"]')).not.toBeNull();
+    expect(nav.querySelector('a.gr-pagination__link[aria-disabled="true"]')).not.toBeNull();
+    expect(nav.querySelector('span.gr-pagination__ellipsis')).not.toBeNull();
   });
 });
 
