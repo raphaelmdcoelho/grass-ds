@@ -16,6 +16,7 @@ export const PARTS = [
   'card',
   'breadcrumb',
   'pagination',
+  'tabs',
   'dialog',
   'utilities',
 ];

@@ -43,6 +43,10 @@
       "types": "./dist/pagination/index.d.ts",
       "default": "./dist/pagination/index.js"
     },
+    "./tabs": {
+      "types": "./dist/tabs/index.d.ts",
+      "default": "./dist/tabs/index.js"
+    },
     "./text-field": {
       "types": "./dist/text-field/index.d.ts",
       "default": "./dist/text-field/index.js"
