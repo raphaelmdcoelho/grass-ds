@@ -2,19 +2,39 @@
   "pagination": {
     "gap": {
       "$type": "dimension",
-      "$value": "{layout.gap.default}"
+      "$value": "{layout.gap.tight}"
     },
-    "current": {
-      "$type": "color",
-      "$value": "{color.text.default}"
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
     },
-    "current-weight": {
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{layout.inset.tight}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{layout.inset.default}"
+    },
+    "font-weight": {
       "$type": "fontWeight",
       "$value": "{text.weight.emphasis}"
+    },
+    "hover-background": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-hover}"
     },
     "ellipsis": {
       "$type": "color",
       "$value": "{color.text.muted}"
+    },
+    "current-background": {
+      "$type": "color",
+      "$value": "{color.action.primary.background}"
+    },
+    "current-foreground": {
+      "$type": "color",
+      "$value": "{color.action.primary.foreground}"
     },
     "disabled-foreground": {
       "$type": "color",
