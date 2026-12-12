@@ -43,6 +43,10 @@
       "types": "./dist/pagination/index.d.ts",
       "default": "./dist/pagination/index.js"
     },
+    "./spinner": {
+      "types": "./dist/spinner/index.d.ts",
+      "default": "./dist/spinner/index.js"
+    },
     "./tabs": {
       "types": "./dist/tabs/index.d.ts",
       "default": "./dist/tabs/index.js"

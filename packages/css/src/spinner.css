@@ -1,0 +1,27 @@
+/*
+ * Spinner. Markup contract: .gr-spinner goes on an empty <span> that is a status region with an
+ * accessible name saying what is loading. It is an indeterminate loading indicator, not a progress bar.
+ * Its size is --gr-spinner-size.
+ *
+ *   <span class="gr-spinner" role="status" aria-label="Loading"></span>
+ */
+@layer grass.components {
+  .gr-spinner {
+    display: inline-block;
+    box-sizing: border-box;
+    inline-size: var(--gr-spinner-size);
+    block-size: var(--gr-spinner-size);
+    border: var(--gr-spinner-thickness) solid var(--gr-spinner-track);
+    border-block-start-color: var(--gr-spinner-arc);
+    border-radius: 50%;
+
+    /* One turn takes three slow steps; durations collapse to 0ms under prefers-reduced-motion (tokens.css), which freezes the ring. */
+    animation: gr-spinner-turn calc(var(--gr-spinner-duration) * 3) linear infinite;
+  }
+
+  @keyframes gr-spinner-turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
