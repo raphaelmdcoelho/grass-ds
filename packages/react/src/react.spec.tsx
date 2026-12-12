@@ -8,6 +8,7 @@ import {
   Checkbox,
   Dialog,
   Pagination,
+  Spinner,
   Tabs,
   TextField,
 } from './index.js';
@@ -331,5 +332,15 @@ describe('autoFocus', () => {
     expect(host.querySelector('#t')!.hasAttribute('autofocus')).toBe(true);
     expect(host.querySelector('#c')!.hasAttribute('autofocus')).toBe(true);
     expect(host.querySelector('#plain')!.hasAttribute('autofocus')).toBe(false);
+  });
+});
+
+describe('Spinner', () => {
+  it('renders the .gr-spinner contract as a named status region', async () => {
+    await render(<Spinner className="extra" aria-label="Saving" />);
+    const el = host.querySelector('span')!;
+    expect(el.className).toBe('gr-spinner extra');
+    expect(el.getAttribute('role')).toBe('status');
+    expect(el.getAttribute('aria-label')).toBe('Saving');
   });
 });

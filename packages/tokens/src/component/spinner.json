@@ -1,0 +1,24 @@
+{
+  "spinner": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{control.indicator-size}"
+    },
+    "thickness": {
+      "$type": "dimension",
+      "$value": "{border.focus-width}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "arc": {
+      "$type": "color",
+      "$value": "{color.action.primary.background}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slow}"
+    }
+  }
+}

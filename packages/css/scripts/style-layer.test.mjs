@@ -268,3 +268,10 @@ test('Tabs has its parts, a selected state and a disabled state', () => {
   assert.match(tabs, /\[aria-selected=['"]true['"]\]/);
   assert.match(tabs, /\[aria-disabled=['"]true['"]\]/);
 });
+
+test('Spinner is a ring that turns', () => {
+  const spinner = css.slice(css.indexOf('Spinner. Markup contract'));
+  assert.match(spinner, /\.gr-spinner\b/);
+  assert.match(spinner, /@keyframes gr-spinner-turn/);
+  assert.match(spinner, /animation:[^;]*infinite/);
+});
