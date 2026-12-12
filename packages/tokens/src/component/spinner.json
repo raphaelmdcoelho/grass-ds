@@ -2,7 +2,7 @@
   "spinner": {
     "size": {
       "$type": "dimension",
-      "$value": "{size.icon-md}"
+      "$value": "{control.indicator-size}"
     },
     "thickness": {
       "$type": "dimension",
