@@ -244,3 +244,11 @@ test('Dialog: parts, transitions that keep the exit visible, scroll lock, focus 
   assert.match(dialog, /html:has\(\.gr-dialog:modal\)\s*\{\s*overflow: hidden/);
   assert.match(dialog, /@media \(forced-colors: active\)[\s\S]*border-color: CanvasText/);
 });
+
+test('Breadcrumb has its parts, a separator hidden from assistive tech and a current-page style', () => {
+  const breadcrumb = css.slice(css.indexOf('Breadcrumb. Markup contract'));
+  for (const part of ['list', 'item', 'link'])
+    assert.match(breadcrumb, new RegExp(`\\.gr-breadcrumb__${part}\\b`));
+  assert.match(breadcrumb, /content: '\/' \/ ''/);
+  assert.match(breadcrumb, /\[aria-current=['"]page['"]\]/);
+});
