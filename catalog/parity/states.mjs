@@ -74,6 +74,12 @@ const dialogButtons = [
 ];
 
 export const STATES = {
+  'components-breadcrumb--basic': [
+    s('hover link', hover(nth('.gr-breadcrumb__link', 0))),
+    s('keyboard focus link', tabTo(nth('.gr-breadcrumb__link', 1))),
+    s('keyboard focus current', tabTo(nth('.gr-breadcrumb__link', 2))),
+  ],
+  'components-breadcrumb--wrapping': [],
   'components-button--variants': pressStates(BUTTON, 4, [
     'default',
     'primary',

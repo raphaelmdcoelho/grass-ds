@@ -1,3 +1,4 @@
+export * from './breadcrumb/index.js';
 export * from './button/index.js';
 export * from './card/index.js';
 export * from './dialog/index.js';

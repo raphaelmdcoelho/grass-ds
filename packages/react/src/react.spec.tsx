@@ -1,7 +1,7 @@
 import { act, createRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Button, Card, Checkbox, Dialog, TextField } from './index.js';
+import { Breadcrumb, Button, Card, Checkbox, Dialog, TextField } from './index.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -122,6 +122,31 @@ describe('Checkbox', () => {
   it('maps invalid', async () => {
     await render(<Checkbox invalid />);
     expect(host.querySelector('input')!.getAttribute('aria-invalid')).toBe('true');
+  });
+});
+
+describe('Breadcrumb', () => {
+  it('renders the nav, list, items and links of the markup contract', async () => {
+    await render(
+      <Breadcrumb aria-label="Breadcrumb" className="extra">
+        <Breadcrumb.List>
+          <Breadcrumb.Item>
+            <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
+          </Breadcrumb.Item>
+          <Breadcrumb.Item>
+            <Breadcrumb.Link as="span" aria-current="page">
+              Here
+            </Breadcrumb.Link>
+          </Breadcrumb.Item>
+        </Breadcrumb.List>
+      </Breadcrumb>,
+    );
+    const nav = host.querySelector('nav')!;
+    expect(nav.getAttribute('class')).toBe('gr-breadcrumb extra');
+    expect(nav.getAttribute('aria-label')).toBe('Breadcrumb');
+    expect(nav.querySelectorAll('ol.gr-breadcrumb__list > li.gr-breadcrumb__item')).toHaveLength(2);
+    expect(nav.querySelector('a.gr-breadcrumb__link[href="/"]')).not.toBeNull();
+    expect(nav.querySelector('span.gr-breadcrumb__link[aria-current="page"]')).not.toBeNull();
   });
 });
 

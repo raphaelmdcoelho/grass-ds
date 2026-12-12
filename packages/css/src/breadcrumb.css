@@ -1,0 +1,46 @@
+/*
+ * Breadcrumb. Markup contract: .gr-breadcrumb goes on a <nav>, which the consumer must name. The trail
+ * is an ordered list; the separator is drawn by CSS, so it is not in the markup and not announced.
+ * The current page is the last item: mark it aria-current="page" (a link or, with no href, a span).
+ *
+ *   <nav class="gr-breadcrumb" aria-label="Breadcrumb">
+ *     <ol class="gr-breadcrumb__list">
+ *       <li class="gr-breadcrumb__item"><a class="gr-breadcrumb__link" href="/">Home</a></li>
+ *       <li class="gr-breadcrumb__item"><a class="gr-breadcrumb__link" href="/docs">Docs</a></li>
+ *       <li class="gr-breadcrumb__item"><a class="gr-breadcrumb__link" href="/docs/tokens" aria-current="page">Tokens</a></li>
+ *     </ol>
+ *   </nav>
+ */
+@layer grass.components {
+  .gr-breadcrumb {
+    font-size: var(--gr-text-size-small);
+  }
+
+  .gr-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gr-breadcrumb-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gr-breadcrumb__item {
+    display: flex;
+    align-items: center;
+    gap: var(--gr-breadcrumb-gap);
+
+    /* The empty alternative text keeps the separator out of the accessibility tree. */
+    & + &::before {
+      content: '/' / '';
+      color: var(--gr-breadcrumb-separator);
+    }
+  }
+
+  .gr-breadcrumb__link[aria-current='page'] {
+    color: var(--gr-breadcrumb-current);
+    font-weight: var(--gr-breadcrumb-current-weight);
+    text-decoration: none;
+  }
+}
