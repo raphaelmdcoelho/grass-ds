@@ -1,7 +1,16 @@
 import { act, createRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Breadcrumb, Button, Card, Checkbox, Dialog, Pagination, TextField } from './index.js';
+import {
+  Breadcrumb,
+  Button,
+  Card,
+  Checkbox,
+  Dialog,
+  Pagination,
+  Tabs,
+  TextField,
+} from './index.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -175,6 +184,46 @@ describe('Pagination', () => {
     expect(nav.querySelector('a.gr-pagination__link[aria-current="page"]')).not.toBeNull();
     expect(nav.querySelector('a.gr-pagination__link[aria-disabled="true"]')).not.toBeNull();
     expect(nav.querySelector('span.gr-pagination__ellipsis')).not.toBeNull();
+  });
+});
+
+describe('Tabs', () => {
+  it('renders the markup contract and moves the selection by click and arrow keys', async () => {
+    const onValueChange = vi.fn();
+    await render(
+      <Tabs defaultValue="a" onValueChange={onValueChange} className="extra">
+        <Tabs.List aria-label="Project">
+          <Tabs.Tab value="a">A</Tabs.Tab>
+          <Tabs.Tab value="b">B</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="a">Panel A</Tabs.Panel>
+        <Tabs.Panel value="b">Panel B</Tabs.Panel>
+      </Tabs>,
+    );
+    const tabs = host.querySelectorAll<HTMLElement>('button.gr-tabs__tab[role=tab]');
+    const panels = host.querySelectorAll<HTMLElement>('.gr-tabs__panel[role=tabpanel]');
+    expect(host.querySelector('div.gr-tabs')!.getAttribute('class')).toBe('gr-tabs extra');
+    expect(host.querySelector('.gr-tabs__list')!.getAttribute('role')).toBe('tablist');
+    expect(tabs[0]!.getAttribute('aria-selected')).toBe('true');
+    expect(tabs[0]!.tabIndex).toBe(0);
+    expect(tabs[1]!.tabIndex).toBe(-1);
+    expect(tabs[0]!.getAttribute('aria-controls')).toBe(panels[0]!.id);
+    expect(panels[0]!.getAttribute('aria-labelledby')).toBe(tabs[0]!.id);
+    expect(panels[0]!.hidden).toBe(false);
+    expect(panels[1]!.hidden).toBe(true);
+
+    await act(async () =>
+      tabs[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })),
+    );
+    expect(onValueChange).toHaveBeenCalledWith('b');
+    expect(tabs[1]!.getAttribute('aria-selected')).toBe('true');
+    expect(panels[0]!.hidden).toBe(true);
+    expect(panels[1]!.hidden).toBe(false);
+
+    await act(async () =>
+      tabs[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })),
+    );
+    expect(tabs[0]!.getAttribute('aria-selected')).toBe('true');
   });
 });
 

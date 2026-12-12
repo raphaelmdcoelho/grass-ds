@@ -85,6 +85,11 @@ export const STATES = {
     s('keyboard focus link', tabTo(nth('.gr-pagination__link', 2))),
     s('keyboard focus current', tabTo(nth('.gr-pagination__link', 1))),
   ],
+  'components-tabs--basic': [
+    s('hover tab', hover(nth('.gr-tabs__tab', 1))),
+    s('keyboard focus selected', tabTo(nth('.gr-tabs__tab', 0))),
+    s('hover disabled tab', hover(nth('.gr-tabs__tab', 2))),
+  ],
   'components-button--variants': pressStates(BUTTON, 4, [
     'default',
     'primary',

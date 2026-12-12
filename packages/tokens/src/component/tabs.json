@@ -1,0 +1,52 @@
+{
+  "tabs": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{layout.gap.tight}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{layout.inset.tight}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{layout.inset.default}"
+    },
+    "panel-padding": {
+      "$type": "dimension",
+      "$value": "{layout.inset.default}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{text.weight.emphasis}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "indicator-width": {
+      "$type": "dimension",
+      "$value": "{border.focus-width}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{color.text.muted}"
+    },
+    "hover-foreground": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "selected-foreground": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "selected-indicator": {
+      "$type": "color",
+      "$value": "{color.action.primary.background}"
+    },
+    "disabled-foreground": {
+      "$type": "color",
+      "$value": "{color.action.disabled.foreground}"
+    }
+  }
+}

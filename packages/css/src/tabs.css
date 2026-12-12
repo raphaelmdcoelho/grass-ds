@@ -1,0 +1,77 @@
+/*
+ * Tabs. Markup contract: the ARIA tabs pattern. A tablist of <button role="tab"> and one
+ * role="tabpanel" per tab. The selected tab has aria-selected="true" and is the only one in the tab
+ * order (tabindex="-1" on the others); the other panels are hidden. The style layer only styles this
+ * markup; moving between tabs (arrow keys, Home, End, click) is the implementation's job.
+ *
+ *   <div class="gr-tabs">
+ *     <div class="gr-tabs__list" role="tablist" aria-label="Project">
+ *       <button class="gr-tabs__tab" role="tab" type="button" id="t-1" aria-controls="p-1" aria-selected="true">Overview</button>
+ *       <button class="gr-tabs__tab" role="tab" type="button" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1">Activity</button>
+ *     </div>
+ *     <div class="gr-tabs__panel" role="tabpanel" id="p-1" aria-labelledby="t-1" tabindex="0">...</div>
+ *     <div class="gr-tabs__panel" role="tabpanel" id="p-2" aria-labelledby="t-2" tabindex="0" hidden>...</div>
+ *   </div>
+ */
+@layer grass.components {
+  .gr-tabs__list {
+    display: flex;
+    gap: var(--gr-tabs-gap);
+    overflow-x: auto;
+
+    /* An inset shadow, not a border, so the selected indicator sits on the line instead of above it. */
+    box-shadow:
+      var(--gr-focus-inner),
+      inset 0 calc(-1 * var(--gr-border-width)) 0 var(--gr-tabs-border);
+  }
+
+  .gr-tabs__tab {
+    flex: none;
+    margin: 0;
+    padding: var(--gr-tabs-padding-block) var(--gr-tabs-padding-inline);
+    border: 0;
+    border-block-end: var(--gr-tabs-indicator-width) solid transparent;
+    background: transparent;
+    color: var(--gr-tabs-foreground);
+    font-family: inherit;
+    font-size: var(--gr-text-size-body);
+    font-weight: var(--gr-tabs-font-weight);
+    line-height: var(--gr-text-line-height-body);
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /* Compose, never replace: the focus ring's inner band is part of this shadow. */
+    box-shadow: var(--gr-focus-inner);
+
+    &:hover {
+      color: var(--gr-tabs-hover-foreground);
+    }
+
+    &[aria-selected='true'] {
+      border-block-end-color: var(--gr-tabs-selected-indicator);
+      color: var(--gr-tabs-selected-foreground);
+    }
+
+    /* Last, so it beats the hover and selected states at equal specificity. */
+    &:disabled,
+    &[aria-disabled='true'] {
+      color: var(--gr-tabs-disabled-foreground);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      &[aria-selected='true'] {
+        border-block-end-color: Highlight;
+      }
+
+      &:disabled,
+      &[aria-disabled='true'] {
+        color: GrayText;
+      }
+    }
+  }
+
+  .gr-tabs__panel {
+    padding: var(--gr-tabs-panel-padding);
+  }
+}

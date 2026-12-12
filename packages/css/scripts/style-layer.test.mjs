@@ -260,3 +260,11 @@ test('Pagination has its parts, a current-page style and a disabled state', () =
   assert.match(pagination, /\[aria-current=['"]page['"]\]/);
   assert.match(pagination, /\[aria-disabled=['"]true['"]\]/);
 });
+
+test('Tabs has its parts, a selected state and a disabled state', () => {
+  const tabs = css.slice(css.indexOf('Tabs. Markup contract'));
+  for (const part of ['list', 'tab', 'panel'])
+    assert.match(tabs, new RegExp(`\\.gr-tabs__${part}\\b`));
+  assert.match(tabs, /\[aria-selected=['"]true['"]\]/);
+  assert.match(tabs, /\[aria-disabled=['"]true['"]\]/);
+});
