@@ -1,0 +1,77 @@
+/*
+ * Pagination. Markup contract: .gr-pagination goes on a <nav>, which the consumer must name. The pages
+ * are an unordered list of links; mark the current page aria-current="page". Previous and Next are
+ * ordinary items; when there is nowhere to go, give the link aria-disabled="true" and
+ * no href (so it is not focusable). A skipped range is a .gr-pagination__ellipsis span, which is not announced.
+ *
+ *   <nav class="gr-pagination" aria-label="Pagination">
+ *     <ul class="gr-pagination__list">
+ *       <li class="gr-pagination__item"><a class="gr-pagination__link" aria-disabled="true">Previous</a></li>
+ *       <li class="gr-pagination__item"><a class="gr-pagination__link" href="?page=1" aria-current="page">1</a></li>
+ *       <li class="gr-pagination__item"><a class="gr-pagination__link" href="?page=2">2</a></li>
+ *       <li class="gr-pagination__item"><span class="gr-pagination__ellipsis" aria-hidden="true">…</span></li>
+ *       <li class="gr-pagination__item"><a class="gr-pagination__link" href="?page=2">Next</a></li>
+ *     </ul>
+ *   </nav>
+ */
+@layer grass.components {
+  .gr-pagination {
+    font-size: var(--gr-text-size-body);
+  }
+
+  .gr-pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gr-pagination-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gr-pagination__link,
+  .gr-pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--gr-pagination-padding-block) var(--gr-pagination-padding-inline);
+    border-radius: var(--gr-pagination-radius);
+    line-height: var(--gr-text-line-height-body);
+  }
+
+  .gr-pagination__ellipsis {
+    color: var(--gr-pagination-ellipsis);
+  }
+
+  .gr-pagination__link {
+    font-weight: var(--gr-pagination-font-weight);
+    text-decoration: none;
+    touch-action: manipulation;
+
+    &:hover {
+      background-color: var(--gr-pagination-hover-background);
+    }
+
+    &[aria-current='page'] {
+      background-color: var(--gr-pagination-current-background);
+      color: var(--gr-pagination-current-foreground);
+    }
+
+    /* Last, so it beats the current and hover states at equal specificity. */
+    &[aria-disabled='true'] {
+      background-color: transparent;
+      color: var(--gr-pagination-disabled-foreground);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      &[aria-current='page'] {
+        border: var(--gr-border-width) solid CanvasText;
+      }
+
+      &[aria-disabled='true'] {
+        color: GrayText;
+      }
+    }
+  }
+}

@@ -15,6 +15,7 @@ export const PARTS = [
   'checkbox',
   'card',
   'breadcrumb',
+  'pagination',
   'dialog',
   'utilities',
 ];
