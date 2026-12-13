@@ -17,6 +17,7 @@ export const PARTS = [
   'breadcrumb',
   'pagination',
   'tabs',
+  'toolbar',
   'spinner',
   'dialog',
   'utilities',

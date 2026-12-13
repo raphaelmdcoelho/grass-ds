@@ -91,6 +91,12 @@ export const STATES = {
     s('keyboard focus selected', tabTo(nth('.gr-tabs__tab', 0))),
     s('hover disabled tab', hover(nth('.gr-tabs__tab', 2))),
   ],
+  'components-toolbar--basic': [
+    s('hover button', hover(nth('.gr-toolbar__button', 0))),
+    s('keyboard focus button', tabTo(nth('.gr-toolbar__button', 1))),
+    s('hover disabled button', hover(nth('.gr-toolbar__button', 3))),
+  ],
+  'components-toolbar--color-palette': [s('hover swatch', hover(nth('.gr-toolbar__button', 3)))],
   'components-button--variants': pressStates(BUTTON, 4, [
     'default',
     'primary',

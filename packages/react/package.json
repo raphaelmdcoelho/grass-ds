@@ -51,6 +51,10 @@
       "types": "./dist/tabs/index.d.ts",
       "default": "./dist/tabs/index.js"
     },
+    "./toolbar": {
+      "types": "./dist/toolbar/index.d.ts",
+      "default": "./dist/toolbar/index.js"
+    },
     "./text-field": {
       "types": "./dist/text-field/index.d.ts",
       "default": "./dist/text-field/index.js"

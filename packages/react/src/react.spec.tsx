@@ -11,6 +11,7 @@ import {
   Spinner,
   Tabs,
   TextField,
+  Toolbar,
 } from './index.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -342,5 +343,48 @@ describe('Spinner', () => {
     expect(el.className).toBe('gr-spinner extra');
     expect(el.getAttribute('role')).toBe('status');
     expect(el.getAttribute('aria-label')).toBe('Saving');
+  });
+});
+
+describe('Toolbar', () => {
+  it('toggles one secondary bar at a time and moves focus with the arrow keys', async () => {
+    const onClick = vi.fn();
+    await render(
+      <Toolbar className="extra">
+        <Toolbar.Bar aria-label="Format">
+          <Toolbar.Button aria-label="Bold" onClick={onClick} />
+          <Toolbar.Button panel="color" aria-label="Color" />
+          <Toolbar.Button panel="size" aria-label="Size" />
+        </Toolbar.Bar>
+        <Toolbar.Bar panel="color" aria-label="Color" />
+        <Toolbar.Bar panel="size" aria-label="Size" />
+      </Toolbar>,
+    );
+    expect(host.querySelector('.gr-toolbar')!.className).toBe('gr-toolbar extra');
+    const [main, color, size] = host.querySelectorAll<HTMLElement>('.gr-toolbar__bar');
+    const [bold, colorButton, sizeButton] = main!.querySelectorAll<HTMLElement>('button');
+    expect(main!.getAttribute('role')).toBe('toolbar');
+    expect(main!.hidden).toBe(false);
+    expect(color!.hidden && size!.hidden).toBe(true);
+    expect(colorButton!.getAttribute('aria-expanded')).toBe('false');
+    expect(colorButton!.getAttribute('aria-controls')).toBe(color!.id);
+    expect(bold!.hasAttribute('aria-expanded')).toBe(false);
+
+    await act(async () => bold!.click());
+    expect(onClick).toHaveBeenCalledOnce();
+    await act(async () => colorButton!.click());
+    expect(color!.hidden).toBe(false);
+    expect(colorButton!.getAttribute('aria-expanded')).toBe('true');
+    await act(async () => sizeButton!.click());
+    expect(color!.hidden).toBe(true);
+    expect(size!.hidden).toBe(false);
+    await act(async () => sizeButton!.click());
+    expect(size!.hidden).toBe(true);
+
+    bold!.focus();
+    await act(async () => {
+      bold!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    });
+    expect(document.activeElement).toBe(colorButton);
   });
 });
