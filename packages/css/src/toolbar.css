@@ -1,0 +1,108 @@
+/*
+ * Toolbar. Markup contract: .gr-toolbar around a role="toolbar" bar of square icon buttons and any
+ * number of secondary bars (panels). A button that opens a panel has aria-controls (the panel's id)
+ * and aria-expanded; its panel is hidden until then, and shows below the main bar. The style layer
+ * only styles this markup; what a button does, opening a panel and moving focus with the arrow keys
+ * are the implementation's job. A button needs an accessible name (aria-label) and an icon (an <svg>
+ * or a .gr-toolbar__swatch, whose colour is its `--gr-toolbar-swatch` property).
+ *
+ *   <div class="gr-toolbar">
+ *     <div class="gr-toolbar__bar" role="toolbar" aria-label="Format">
+ *       <button class="gr-toolbar__button" type="button" aria-label="Bold"><svg aria-hidden="true">...</svg></button>
+ *       <button class="gr-toolbar__button" type="button" aria-label="Color" aria-controls="tb-color" aria-expanded="false"><svg aria-hidden="true">...</svg></button>
+ *     </div>
+ *     <div class="gr-toolbar__bar" role="toolbar" aria-label="Color" id="tb-color" hidden>
+ *       <button class="gr-toolbar__button" type="button" aria-label="Green"><span class="gr-toolbar__swatch" style="--gr-toolbar-swatch: ..."></span></button>
+ *     </div>
+ *   </div>
+ */
+@layer grass.components {
+  .gr-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gr-toolbar-gap);
+  }
+
+  .gr-toolbar__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gr-toolbar-gap);
+    padding: var(--gr-toolbar-padding);
+    border: var(--gr-border-width) solid var(--gr-toolbar-border);
+    border-radius: var(--gr-toolbar-radius);
+    background-color: var(--gr-toolbar-background);
+    color: var(--gr-toolbar-foreground);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .gr-toolbar__button {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    margin: 0;
+    padding: var(--gr-toolbar-padding);
+    border: 0;
+    border-radius: var(--gr-toolbar-radius);
+    background-color: transparent;
+    color: inherit;
+    aspect-ratio: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /* Compose, never replace: the focus ring's inner band is part of this shadow. */
+    box-shadow: var(--gr-focus-inner);
+
+    /* Durations collapse to 0ms under prefers-reduced-motion (tokens.css), which stops this. */
+    transition-property: background-color;
+    transition-duration: var(--gr-toolbar-transition-duration);
+    transition-timing-function: var(--gr-motion-easing-default);
+
+    &:hover {
+      background-color: var(--gr-toolbar-button-background-hover);
+    }
+
+    &:active,
+    &[aria-expanded='true'] {
+      background-color: var(--gr-toolbar-button-background-active);
+    }
+
+    /* Last, so it beats the hover and active states at equal specificity. */
+    &:disabled,
+    &[aria-disabled='true'] {
+      background-color: transparent;
+      color: var(--gr-toolbar-disabled-foreground);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      &[aria-expanded='true'] {
+        outline: var(--gr-border-width) solid Highlight;
+      }
+
+      &:disabled,
+      &[aria-disabled='true'] {
+        color: GrayText;
+      }
+    }
+
+    > svg {
+      inline-size: var(--gr-toolbar-icon-size);
+      block-size: var(--gr-toolbar-icon-size);
+      fill: none;
+      stroke: currentcolor;
+    }
+  }
+
+  .gr-toolbar__swatch {
+    --gr-toolbar-swatch: transparent;
+
+    inline-size: var(--gr-toolbar-icon-size);
+    block-size: var(--gr-toolbar-icon-size);
+    border: var(--gr-border-width) solid var(--gr-toolbar-border);
+    border-radius: 50%;
+    background-color: var(--gr-toolbar-swatch);
+  }
+}

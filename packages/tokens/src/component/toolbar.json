@@ -1,0 +1,48 @@
+{
+  "toolbar": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{layout.gap.tight}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{layout.inset.tight}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{control.indicator-size}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{color.surface.raised}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "button-background-hover": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-hover}"
+    },
+    "button-background-active": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-active}"
+    },
+    "disabled-foreground": {
+      "$type": "color",
+      "$value": "{color.action.disabled.foreground}"
+    }
+  }
+}

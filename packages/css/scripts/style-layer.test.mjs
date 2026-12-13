@@ -275,3 +275,11 @@ test('Spinner is a ring that turns', () => {
   assert.match(spinner, /@keyframes gr-spinner-turn/);
   assert.match(spinner, /animation:[^;]*infinite/);
 });
+
+test('Toolbar has its parts, an expanded state and a disabled state', () => {
+  const toolbar = css.slice(css.indexOf('Toolbar. Markup contract'));
+  for (const part of ['bar', 'button', 'swatch'])
+    assert.match(toolbar, new RegExp(`\\.gr-toolbar__${part}\\b`));
+  assert.match(toolbar, /\[aria-expanded=['"]true['"]\]/);
+  assert.match(toolbar, /\[aria-disabled=['"]true['"]\]/);
+});

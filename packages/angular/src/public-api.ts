@@ -5,3 +5,4 @@ export * from './dialog/dialog';
 export * from './pagination/pagination';
 export * from './tabs/tabs';
 export * from './spinner/spinner';
+export * from './toolbar/toolbar';

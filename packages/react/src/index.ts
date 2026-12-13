@@ -4,6 +4,7 @@ export * from './card/index.js';
 export * from './dialog/index.js';
 export * from './pagination/index.js';
 export * from './tabs/index.js';
+export * from './toolbar/index.js';
 export * from './spinner/index.js';
 export * from './checkbox/index.js';
 export * from './text-field/index.js';
