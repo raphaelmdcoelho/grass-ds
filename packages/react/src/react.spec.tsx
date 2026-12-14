@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   Badge,
+  Pill,
   Breadcrumb,
   Button,
   Card,
@@ -400,5 +401,27 @@ describe('Badge', () => {
     const el = host.querySelector('span')!;
     expect(el.className).toBe('gr-badge extra');
     expect(el.getAttribute('data-variant')).toBe('success');
+  });
+});
+
+describe('Pill', () => {
+  it('renders the .gr-pill contract, with a remove button only when onRemove is given', async () => {
+    await render(<Pill className="extra">Plain</Pill>);
+    expect(host.querySelector('.gr-pill')!.className).toBe('gr-pill extra');
+    expect(host.querySelector('.gr-pill__label')!.textContent).toBe('Plain');
+    expect(host.querySelector('button')).toBeNull();
+  });
+
+  it('calls onRemove from a named remove button', async () => {
+    const onRemove = vi.fn();
+    await render(
+      <Pill onRemove={onRemove} removeLabel="Remove Design">
+        Design
+      </Pill>,
+    );
+    const button = host.querySelector('button')!;
+    expect(button.getAttribute('aria-label')).toBe('Remove Design');
+    await act(async () => button.click());
+    expect(onRemove).toHaveBeenCalledTimes(1);
   });
 });

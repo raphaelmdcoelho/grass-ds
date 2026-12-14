@@ -7,3 +7,4 @@ export * from './tabs/tabs';
 export * from './spinner/spinner';
 export * from './toolbar/toolbar';
 export * from './badge/badge';
+export * from './pill/pill';
