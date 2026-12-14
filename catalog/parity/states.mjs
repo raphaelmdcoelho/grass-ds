@@ -85,6 +85,7 @@ export const STATES = {
     s('keyboard focus link', tabTo(nth('.gr-pagination__link', 2))),
     s('keyboard focus current', tabTo(nth('.gr-pagination__link', 1))),
   ],
+  'components-badge--variants': [],
   'components-spinner--basic': [],
   'components-tabs--basic': [
     s('hover tab', hover(nth('.gr-tabs__tab', 1))),

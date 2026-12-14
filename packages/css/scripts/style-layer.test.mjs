@@ -283,3 +283,10 @@ test('Toolbar has its parts, an expanded state and a disabled state', () => {
   assert.match(toolbar, /\[aria-expanded=['"]true['"]\]/);
   assert.match(toolbar, /\[aria-disabled=['"]true['"]\]/);
 });
+
+test('Badge has a variant per feedback status', () => {
+  const badge = css.slice(css.indexOf('Badge. Markup contract'));
+  assert.match(badge, /\.gr-badge\b/);
+  for (const variant of ['success', 'warning', 'danger', 'info'])
+    assert.match(badge, new RegExp(`\\[data-variant=['"]${variant}['"]\\]`));
+});

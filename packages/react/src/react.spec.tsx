@@ -2,6 +2,7 @@ import { act, createRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  Badge,
   Breadcrumb,
   Button,
   Card,
@@ -386,5 +387,18 @@ describe('Toolbar', () => {
       bold!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     });
     expect(document.activeElement).toBe(colorButton);
+  });
+});
+
+describe('Badge', () => {
+  it('renders the .gr-badge contract with its variant', async () => {
+    await render(
+      <Badge variant="success" className="extra">
+        Active
+      </Badge>,
+    );
+    const el = host.querySelector('span')!;
+    expect(el.className).toBe('gr-badge extra');
+    expect(el.getAttribute('data-variant')).toBe('success');
   });
 });

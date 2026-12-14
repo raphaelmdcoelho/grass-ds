@@ -1,0 +1,50 @@
+/*
+ * Badge. Markup contract: .gr-badge on an inline <span> holding a short text label (a status or a count).
+ * data-variant="neutral|success|warning|danger|info" (neutral when absent). It is not interactive and
+ * not a live region: colour never carries the meaning alone, so the label must say it.
+ *
+ *   <span class="gr-badge" data-variant="success">Active</span>
+ */
+@layer grass.components {
+  .gr-badge {
+    --gr-badge-current-background: var(--gr-badge-neutral-background);
+    --gr-badge-current-foreground: var(--gr-badge-neutral-foreground);
+    --gr-badge-current-border: var(--gr-badge-neutral-border);
+
+    display: inline-flex;
+    align-items: center;
+    padding: var(--gr-badge-padding-block) var(--gr-badge-padding-inline);
+    border: var(--gr-border-width) solid var(--gr-badge-current-border);
+    border-radius: var(--gr-badge-radius);
+    background-color: var(--gr-badge-current-background);
+    color: var(--gr-badge-current-foreground);
+    font-size: var(--gr-text-size-small);
+    font-weight: var(--gr-badge-font-weight);
+    line-height: var(--gr-text-line-height-body);
+    white-space: nowrap;
+
+    &[data-variant='success'] {
+      --gr-badge-current-background: var(--gr-badge-success-background);
+      --gr-badge-current-foreground: var(--gr-badge-success-foreground);
+      --gr-badge-current-border: var(--gr-badge-success-border);
+    }
+
+    &[data-variant='warning'] {
+      --gr-badge-current-background: var(--gr-badge-warning-background);
+      --gr-badge-current-foreground: var(--gr-badge-warning-foreground);
+      --gr-badge-current-border: var(--gr-badge-warning-border);
+    }
+
+    &[data-variant='danger'] {
+      --gr-badge-current-background: var(--gr-badge-danger-background);
+      --gr-badge-current-foreground: var(--gr-badge-danger-foreground);
+      --gr-badge-current-border: var(--gr-badge-danger-border);
+    }
+
+    &[data-variant='info'] {
+      --gr-badge-current-background: var(--gr-badge-info-background);
+      --gr-badge-current-foreground: var(--gr-badge-info-foreground);
+      --gr-badge-current-border: var(--gr-badge-info-border);
+    }
+  }
+}

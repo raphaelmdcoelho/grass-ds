@@ -19,6 +19,7 @@ export const PARTS = [
   'tabs',
   'toolbar',
   'spinner',
+  'badge',
   'dialog',
   'utilities',
 ];
