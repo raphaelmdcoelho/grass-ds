@@ -290,3 +290,9 @@ test('Badge has a variant per feedback status', () => {
   for (const variant of ['success', 'warning', 'danger', 'info'])
     assert.match(badge, new RegExp(`\\[data-variant=['"]${variant}['"]\\]`));
 });
+
+test('Pill has its label and a remove button', () => {
+  const pill = css.slice(css.indexOf('Pill. Markup contract'));
+  for (const part of ['', '__label', '__remove'])
+    assert.match(pill, new RegExp(`\\.gr-pill${part}\\b`));
+});

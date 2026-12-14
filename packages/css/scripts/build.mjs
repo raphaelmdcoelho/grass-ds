@@ -20,6 +20,7 @@ export const PARTS = [
   'toolbar',
   'spinner',
   'badge',
+  'pill',
   'dialog',
   'utilities',
 ];

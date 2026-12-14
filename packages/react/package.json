@@ -47,6 +47,10 @@
       "types": "./dist/badge/index.d.ts",
       "default": "./dist/badge/index.js"
     },
+    "./pill": {
+      "types": "./dist/pill/index.d.ts",
+      "default": "./dist/pill/index.js"
+    },
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",
       "default": "./dist/spinner/index.js"

@@ -1,0 +1,44 @@
+{
+  "pill": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{layout.inset.tight}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{layout.inset.default}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{layout.gap.tight}"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{control.indicator-size}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{color.action.secondary.foreground}"
+    },
+    "remove-background-hover": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-hover}"
+    },
+    "remove-background-active": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-active}"
+    }
+  }
+}

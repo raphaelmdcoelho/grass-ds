@@ -1,0 +1,62 @@
+/*
+ * Pill. Markup contract: .gr-pill on an inline <span> holding a .gr-pill__label and, when it can be
+ * removed, a .gr-pill__remove <button> with an <svg aria-hidden="true"> icon and an accessible name
+ * that says what it removes. The style layer only styles this markup; removing is the implementation's job.
+ *
+ *   <span class="gr-pill">
+ *     <span class="gr-pill__label">Design</span>
+ *     <button class="gr-pill__remove" type="button" aria-label="Remove Design"><svg aria-hidden="true">...</svg></button>
+ *   </span>
+ */
+@layer grass.components {
+  .gr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gr-pill-gap);
+    padding: var(--gr-pill-padding-block) var(--gr-pill-padding-inline);
+    border-radius: var(--gr-pill-radius);
+    background-color: var(--gr-pill-background);
+    color: var(--gr-pill-foreground);
+    font-size: var(--gr-text-size-small);
+    line-height: var(--gr-text-line-height-body);
+    white-space: nowrap;
+  }
+
+  .gr-pill__remove {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: inherit;
+    aspect-ratio: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /* Compose, never replace: the focus ring's inner band is part of this shadow. */
+    box-shadow: var(--gr-focus-inner);
+
+    /* Durations collapse to 0ms under prefers-reduced-motion (tokens.css), which stops this. */
+    transition-property: background-color;
+    transition-duration: var(--gr-pill-transition-duration);
+    transition-timing-function: var(--gr-motion-easing-default);
+
+    &:hover {
+      background-color: var(--gr-pill-remove-background-hover);
+    }
+
+    &:active {
+      background-color: var(--gr-pill-remove-background-active);
+    }
+
+    > svg {
+      inline-size: var(--gr-pill-icon-size);
+      block-size: var(--gr-pill-icon-size);
+      fill: none;
+      stroke: currentcolor;
+    }
+  }
+}

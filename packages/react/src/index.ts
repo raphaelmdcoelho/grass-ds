@@ -7,5 +7,6 @@ export * from './tabs/index.js';
 export * from './toolbar/index.js';
 export * from './spinner/index.js';
 export * from './badge/index.js';
+export * from './pill/index.js';
 export * from './checkbox/index.js';
 export * from './text-field/index.js';
