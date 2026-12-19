@@ -10,7 +10,7 @@ import {
 import { NgControl } from '@angular/forms';
 
 /**
- * TextField, applied to a native control: `<input grTextField>` or `<textarea grTextField>`.
+ * TextField, applied to a native control: `<input grTextField>`, `<textarea grTextField>` or `<select grTextField>`.
  * It renders the markup contract of `.gr-text-field` in @grass-ds/css and owns no styles itself,
  * so the host application must load @grass-ds/tokens and @grass-ds/css.
  *
@@ -19,8 +19,8 @@ import { NgControl } from '@angular/forms';
  * to the control with `for`/`id` and `aria-describedby`.
  */
 @Component({
-  selector: 'input[grTextField], textarea[grTextField]',
-  template: '',
+  selector: 'input[grTextField], textarea[grTextField], select[grTextField]',
+  template: '<ng-content />',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {

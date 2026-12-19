@@ -12,6 +12,10 @@ import { GrTextField } from './text-field';
     <input grTextField id="flag" [grInvalid]="flag()" />
     <input grTextField id="static" aria-invalid="true" />
     <textarea grTextField id="area"></textarea>
+    <select grTextField id="choice">
+      <option>One</option>
+      <option>Two</option>
+    </select>
     <input grTextField id="reactive" [formControl]="reactive" />
     <input grTextField id="signal" [formField]="signalForm.name" />
     <input
@@ -52,6 +56,12 @@ describe('GrTextField', () => {
       expect(get(id).hasAttribute('aria-invalid')).toBe(false);
     }
     expect(get('area').localName).toBe('textarea');
+    expect(get<HTMLSelectElement>('choice').classList.contains('gr-text-field')).toBe(true);
+  });
+
+  it('keeps the options of a select', async () => {
+    const { get } = await setup();
+    expect(get<HTMLSelectElement>('choice').options.length).toBe(2);
   });
 
   it('reflects the grInvalid input as aria-invalid="true" and removes it again', async () => {

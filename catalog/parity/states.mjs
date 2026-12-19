@@ -170,6 +170,7 @@ export const STATES = {
   'components-textfield--types': [
     s('keyboard focus number', tabTo('#type-number')),
     s('keyboard focus textarea', tabTo('#type-textarea')),
+    s('keyboard focus select', tabTo('#type-select')),
     s('hover textarea', hover('#type-textarea')),
     s('typed in the textarea', { type: ['#type-textarea', 'Line one'] }),
   ],

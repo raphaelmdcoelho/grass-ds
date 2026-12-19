@@ -9,9 +9,11 @@ export default { title: 'Components/TextField', parameters: { layout: 'fullscree
 const field = ({ id, label, hint, error, attrs = '', tag = 'input' }) => {
   const describedby = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
   const control =
-    tag === 'textarea'
-      ? `<textarea class="gr-text-field" id="${id}" rows="3" ${describedby ? `aria-describedby="${describedby}"` : ''} ${attrs}></textarea>`
-      : `<input class="gr-text-field" id="${id}" ${describedby ? `aria-describedby="${describedby}"` : ''} ${attrs} />`;
+    tag === 'select'
+      ? `<select class="gr-text-field" id="${id}" ${describedby ? `aria-describedby="${describedby}"` : ''} ${attrs}><option>Brazil</option><option>Portugal</option><option>Spain</option></select>`
+      : tag === 'textarea'
+        ? `<textarea class="gr-text-field" id="${id}" rows="3" ${describedby ? `aria-describedby="${describedby}"` : ''} ${attrs}></textarea>`
+        : `<input class="gr-text-field" id="${id}" ${describedby ? `aria-describedby="${describedby}"` : ''} ${attrs} />`;
   return `
     <div class="gr-field">
       <label class="gr-field__label" for="${id}">${label}</label>
@@ -96,7 +98,7 @@ export const Placeholder = {
 };
 
 export const Types = {
-  name: 'Input types and textarea',
+  name: 'Input types, textarea and select',
   render: () =>
     page(
       ...['text', 'email', 'password', 'search', 'url', 'tel', 'number'].map((type) =>
@@ -108,6 +110,7 @@ export const Types = {
         tag: 'textarea',
         attrs: 'placeholder="Tell us more"',
       }),
+      field({ id: 'type-select', label: 'select', tag: 'select' }),
     ),
 };
 
