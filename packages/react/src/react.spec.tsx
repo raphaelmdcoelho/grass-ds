@@ -96,6 +96,7 @@ describe('TextField', () => {
         <TextField id="b" invalid />
         <TextField id="c" aria-invalid="true" />
         <TextField id="d" as="textarea" />
+        <TextField id="e" as="select" />
       </>,
     );
     const get = (id: string) => host.querySelector<HTMLElement>(`#${id}`)!;
@@ -104,6 +105,7 @@ describe('TextField', () => {
     expect(get('b').getAttribute('aria-invalid')).toBe('true');
     expect(get('c').getAttribute('aria-invalid')).toBe('true');
     expect(get('d').localName).toBe('textarea');
+    expect(get('e').localName).toBe('select');
   });
 });
 

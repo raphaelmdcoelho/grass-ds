@@ -18,12 +18,13 @@ interface FieldOptions {
   hint?: string;
   error?: string;
   textarea?: boolean;
+  select?: boolean;
   invalid?: boolean;
   [attr: string]: unknown;
 }
 
 // The React side of the same contract: the component adds the class, `invalid` adds aria-invalid.
-const field = ({ id, label, hint, error, textarea, invalid, ...attrs }: FieldOptions) => {
+const field = ({ id, label, hint, error, textarea, select, invalid, ...attrs }: FieldOptions) => {
   const describedby = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
   const common = { id, 'aria-describedby': describedby || undefined, invalid, ...attrs };
   return (
@@ -36,7 +37,17 @@ const field = ({ id, label, hint, error, textarea, invalid, ...attrs }: FieldOpt
           {hint}
         </p>
       )}
-      {textarea ? <TextField as="textarea" rows={3} {...common} /> : <TextField {...common} />}
+      {select ? (
+        <TextField as="select" {...common}>
+          <option>Brazil</option>
+          <option>Portugal</option>
+          <option>Spain</option>
+        </TextField>
+      ) : textarea ? (
+        <TextField as="textarea" rows={3} {...common} />
+      ) : (
+        <TextField {...common} />
+      )}
       {error && (
         <p className="gr-field__error" id={`${id}-error`}>
           {error}
@@ -135,7 +146,7 @@ export const Placeholder: Story = {
 };
 
 export const Types: Story = {
-  name: 'Input types and textarea',
+  name: 'Input types, textarea and select',
   render: () =>
     page(
       ...['text', 'email', 'password', 'search', 'url', 'tel', 'number'].map((type) =>
@@ -147,6 +158,7 @@ export const Types: Story = {
         textarea: true,
         placeholder: 'Tell us more',
       }),
+      field({ id: 'type-select', label: 'select', select: true }),
     ),
 };
 

@@ -18,7 +18,7 @@ interface FieldOptions {
   hint?: string;
   error?: string;
   attrs?: string;
-  tag?: 'input' | 'textarea';
+  tag?: 'input' | 'textarea' | 'select';
 }
 
 // The Angular side of the same contract: the directive adds the class, `grInvalid` adds aria-invalid.
@@ -26,9 +26,11 @@ const field = ({ id, label, hint, error, attrs = '', tag = 'input' }: FieldOptio
   const describedby = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
   const describedAttr = describedby ? `aria-describedby="${describedby}"` : '';
   const control =
-    tag === 'textarea'
-      ? `<textarea grTextField id="${id}" rows="3" ${describedAttr} ${attrs}></textarea>`
-      : `<input grTextField id="${id}" ${describedAttr} ${attrs} />`;
+    tag === 'select'
+      ? `<select grTextField id="${id}" ${describedAttr} ${attrs}><option>Brazil</option><option>Portugal</option><option>Spain</option></select>`
+      : tag === 'textarea'
+        ? `<textarea grTextField id="${id}" rows="3" ${describedAttr} ${attrs}></textarea>`
+        : `<input grTextField id="${id}" ${describedAttr} ${attrs} />`;
   return `
     <div class="gr-field">
       <label class="gr-field__label" for="${id}">${label}</label>
@@ -115,7 +117,7 @@ export const Placeholder: Story = {
 };
 
 export const Types: Story = {
-  name: 'Input types and textarea',
+  name: 'Input types, textarea and select',
   render: () =>
     page(
       ...['text', 'email', 'password', 'search', 'url', 'tel', 'number'].map((type) =>
@@ -127,6 +129,7 @@ export const Types: Story = {
         tag: 'textarea',
         attrs: 'placeholder="Tell us more"',
       }),
+      field({ id: 'type-select', label: 'select', tag: 'select' }),
     ),
 };
 

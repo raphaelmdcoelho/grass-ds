@@ -9,7 +9,8 @@
  *     <p class="gr-field__error" id="email-error">Enter an address like name@example.com.</p>
  *   </div>
  *
- * .gr-text-field goes on <input> (text, email, password, search, url, tel, number) or <textarea>.
+ * .gr-text-field goes on <input> (text, email, password, search, url, tel, number), <textarea> or a
+ * native <select> (the list stays the platform's; the chevron is drawn here).
  * Invalid is aria-invalid="true" (set by the application, so it is also what assistive technology
  * hears); disabled and read-only are the native attributes. The label is required and the hint and
  * error are connected with aria-describedby; the wrapper only lays them out.
@@ -80,6 +81,19 @@
     &:is(textarea) {
       min-block-size: calc(3lh + 2 * var(--gr-text-field-padding-block));
       resize: vertical;
+    }
+
+    &:is(select) {
+      /* Two gradients make the chevron, so it follows the text colour in every theme and state. */
+      padding-inline-end: calc(var(--gr-text-field-padding-inline) + 1.5rem);
+      background-image:
+        linear-gradient(45deg, transparent 50%, currentcolor 50%),
+        linear-gradient(135deg, currentcolor 50%, transparent 50%);
+      background-position:
+        calc(100% - var(--gr-text-field-padding-inline) - 0.3125rem) 50%,
+        calc(100% - var(--gr-text-field-padding-inline)) 50%;
+      background-size: 0.3125rem 0.3125rem;
+      background-repeat: no-repeat;
     }
 
     &::placeholder {

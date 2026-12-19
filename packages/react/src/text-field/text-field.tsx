@@ -10,11 +10,12 @@ export type TextFieldProps = Own &
   (
     | ({ as?: 'input' } & ComponentPropsWithRef<'input'>)
     | ({ as: 'textarea' } & ComponentPropsWithRef<'textarea'>)
+    | ({ as: 'select' } & ComponentPropsWithRef<'select'>)
   );
 
 /**
- * TextField: renders the `.gr-text-field` markup contract on a native `<input>` (or `<textarea>` with
- * `as="textarea"`). Native props, `ref`, controlled and uncontrolled use pass straight through, so it
+ * TextField: renders the `.gr-text-field` markup contract on a native `<input>` (or `<textarea>` / `<select>` with
+ * `as="textarea"` / `as="select"`). Native props, `ref`, controlled and uncontrolled use pass straight through, so it
  * works with any form library. Label, hint and error are the `.gr-field` markup, written by you.
  */
 export function TextField(props: TextFieldProps) {
@@ -25,7 +26,7 @@ export function TextField(props: TextFieldProps) {
     ref,
     ...rest
   } = props as Own & {
-    as?: 'input' | 'textarea';
+    as?: 'input' | 'textarea' | 'select';
     className?: string;
     ref?: Ref<HTMLElement>;
   } & Record<string, unknown>;
