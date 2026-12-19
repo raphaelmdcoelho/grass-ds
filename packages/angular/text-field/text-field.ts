@@ -20,7 +20,7 @@ import { NgControl } from '@angular/forms';
  */
 @Component({
   selector: 'input[grTextField], textarea[grTextField], select[grTextField]',
-  template: '',
+  template: '<ng-content />',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
